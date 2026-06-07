@@ -1,7 +1,7 @@
 // ===================================================================
 // GeneratePage — fill template fields and generate a PDF report
 // ===================================================================
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from '../react';
 import type { VencoreAPI, ReportTemplate, TemplateField } from '../types';
 import { buildReportHTML, openPrintWindow } from './PrintEngine';
 

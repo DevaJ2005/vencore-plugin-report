@@ -2,7 +2,7 @@
 // ContactPanel — sidebar panel on contact detail page
 // Shows template picker and generates a contact report
 // ===================================================================
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from '../react';
 import type { VencoreAPI, ReportTemplate } from '../types';
 import { buildReportHTML, openPrintWindow } from './PrintEngine';
 

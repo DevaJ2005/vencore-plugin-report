@@ -1,7 +1,7 @@
 // ===================================================================
 // TemplatesPage — list, edit, delete templates; create new
 // ===================================================================
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from '../react';
 import type { VencoreAPI, ReportTemplate } from '../types';
 import { TemplateCard } from './TemplateCard';
 import { TemplateForm } from './TemplateForm';

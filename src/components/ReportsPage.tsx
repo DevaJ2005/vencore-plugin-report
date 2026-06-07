@@ -1,7 +1,7 @@
 // ===================================================================
 // ReportsPage — main /reports page: template grid + history
 // ===================================================================
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from '../react';
 import type { VencoreAPI, ReportTemplate, HistoryRecord } from '../types';
 import { TemplateCard } from './TemplateCard';
 import { HistoryCard } from './HistoryCard';

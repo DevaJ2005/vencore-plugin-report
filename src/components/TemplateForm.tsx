@@ -1,7 +1,7 @@
 // ===================================================================
 // TemplateForm — Create / Edit a report template
 // ===================================================================
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from '../react';
 import type { VencoreAPI, ReportTemplate, TemplateField } from '../types';
 import { FieldRow } from './FieldRow';
 

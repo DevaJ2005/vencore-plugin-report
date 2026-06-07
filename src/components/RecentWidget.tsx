@@ -1,7 +1,7 @@
 // ===================================================================
 // RecentWidget — dashboard widget showing last 3 reports
 // ===================================================================
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from '../react';
 import type { VencoreAPI, HistoryRecord } from '../types';
 
 interface Props {

@@ -5,11 +5,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:client": "esbuild src/client.tsx --bundle --format=esm --platform=browser --outfile=dist/client.js --jsx=automatic",
+    "build:client": "esbuild src/client.tsx --bundle --format=esm --platform=browser --outfile=dist/client.js --jsx=transform --jsx-factory=window.React.createElement --jsx-fragment=window.React.Fragment",
     "build:zip": "powershell -Command \"Compress-Archive -Path dist,src,plugin.json,package.json -DestinationPath report-plugin.zip -Force\"",
     "build": "npm run build:client && npm run build:zip",
     "clean": "powershell -Command \"if (Test-Path report-plugin.zip) { Remove-Item report-plugin.zip }; if (Test-Path dist) { Remove-Item -Recurse dist }\"",
-    "dev": "esbuild src/client.tsx --bundle --format=esm --platform=browser --outfile=dist/client.js --jsx=automatic --watch",
+    "dev": "esbuild src/client.tsx --bundle --format=esm --platform=browser --outfile=dist/client.js --jsx=transform --jsx-factory=window.React.createElement --jsx-fragment=window.React.Fragment --watch",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
