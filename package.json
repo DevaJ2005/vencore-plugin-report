@@ -1,0 +1,28 @@
+{
+  "name": "@vencore/report-plugin",
+  "version": "1.1.0",
+  "description": "Template-driven report generator with dynamic fields.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "esbuild src/client.tsx --bundle --format=esm --platform=browser --outfile=dist/client.js --jsx=automatic",
+    "build:zip": "powershell -Command \"Compress-Archive -Path dist,src,plugin.json,package.json -DestinationPath report-plugin.zip -Force\"",
+    "build": "npm run build:client && npm run build:zip",
+    "clean": "powershell -Command \"if (Test-Path report-plugin.zip) { Remove-Item report-plugin.zip }; if (Test-Path dist) { Remove-Item -Recurse dist }\"",
+    "dev": "esbuild src/client.tsx --bundle --format=esm --platform=browser --outfile=dist/client.js --jsx=automatic --watch",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vencore/plugin-sdk": "file:../vencore-plugin-sdk/packages/plugin-sdk"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vencore/plugin-types": "file:../vencore-plugin-sdk/packages/plugin-types",
+    "esbuild": "^0.21.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

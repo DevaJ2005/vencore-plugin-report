@@ -1,0 +1,75 @@
+{
+  "id": "com.example.report",
+  "name": "Report Maker",
+  "version": "1.1.0",
+  "description": "Template-driven report generator with dynamic fields and PDF output.",
+  "icon": "FileText",
+  "author": "Vencore",
+  "permissions": [
+    {
+      "key": "report:generate",
+      "label": "Generate new reports",
+      "defaultRoles": ["admin", "member"]
+    }
+  ],
+  "data_access": [
+    "contacts:read",
+    "deals:read",
+    "storage:read",
+    "storage:write"
+  ],
+  "tables": [
+    {
+      "name": "report_templates",
+      "columns": [
+        { "name": "id",          "type": "uuid",        "primary": true, "default": "gen_random_uuid()" },
+        { "name": "name",        "type": "text" },
+        { "name": "description", "type": "text",        "nullable": true },
+        { "name": "category",    "type": "text",        "nullable": true },
+        { "name": "fields",      "type": "jsonb" },
+        { "name": "gen_count",   "type": "integer",     "default": "0" },
+        { "name": "created_at",  "type": "timestamptz", "default": "now()" },
+        { "name": "updated_at",  "type": "timestamptz", "default": "now()" }
+      ],
+      "drop_on_uninstall": false
+    },
+    {
+      "name": "report_history",
+      "columns": [
+        { "name": "id",           "type": "uuid",        "primary": true, "default": "gen_random_uuid()" },
+        { "name": "title",        "type": "text" },
+        { "name": "template_id",  "type": "text",        "nullable": true },
+        { "name": "target_id",    "type": "text" },
+        { "name": "field_values", "type": "jsonb",       "nullable": true },
+        { "name": "created_at",   "type": "timestamptz", "default": "now()" }
+      ],
+      "drop_on_uninstall": false
+    }
+  ],
+  "migrations": [
+    {
+      "version": "1.1.0",
+      "up": "CREATE TABLE IF NOT EXISTS plugin_com_example_report_report_templates (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), workspace_id uuid NOT NULL, name text NOT NULL, description text, category text, fields jsonb NOT NULL DEFAULT '[]', gen_count integer NOT NULL DEFAULT 0, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now()); ALTER TABLE IF EXISTS plugin_com_example_report_report_history ADD COLUMN IF NOT EXISTS template_id text; ALTER TABLE IF EXISTS plugin_com_example_report_report_history ADD COLUMN IF NOT EXISTS field_values jsonb;",
+      "down": "DROP TABLE IF EXISTS plugin_com_example_report_report_templates; ALTER TABLE IF EXISTS plugin_com_example_report_report_history DROP COLUMN IF EXISTS template_id; ALTER TABLE IF EXISTS plugin_com_example_report_report_history DROP COLUMN IF EXISTS field_values;"
+    }
+  ],
+  "surfaces": {
+    "nav": [
+      { "label": "Reports", "path": "/reports", "icon": "FileText", "group": "general" }
+    ],
+    "pages": [
+      { "path": "/reports",           "title": "Reports" },
+      { "path": "/reports/templates", "title": "Report Templates" }
+    ],
+    "widgets": [
+      { "id": "recent-reports", "label": "Recent Reports" }
+    ],
+    "panels": [
+      { "record_type": "contact", "id": "contact-report-panel", "label": "Generate Report" }
+    ]
+  },
+  "build": {
+    "server": "src/server.ts",
+    "client": "dist/client.js"
+  }
+}
